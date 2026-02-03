@@ -1,0 +1,87 @@
+{% extends 'app1/navofdept.html' %}
+
+{%block content%}
+
+
+<div class="container-fluid" style="text-align:center;margin:0px;width:100%;padding:0px ">
+ 
+  <div class="card border border-white" style="background-color: rgb(187, 219, 248);  padding:30px;">
+    <div class="card-body">
+        <h2>Total Number of Students</h2>
+        <h2>{{total_student}}</h2>  
+    </div>
+  </div>
+
+</div>
+
+<div class="card card_body" style="text-align:center;">
+
+
+              <form method="get">
+                    <div class="form-row">
+                        <div class="form-group col-md-2">
+                        {{ myFilter.form.id.label_tag }}
+                        <br>
+                        {{ myFilter.form.id }}
+                        </div>
+                        <div class="form-group col-md-2">
+                        {{ myFilter.form.name.label_tag }}<br>
+                        {{ myFilter.form.name }}
+                        </div>
+                        <div class="form-group col-md-2">
+                        {{ myFilter.form.roll.label_tag }}<br>
+                        {{ myFilter.form.roll }}
+                        </div>
+                        <div class="form-group col-md-2">
+                        {{ myFilter.form.session.label_tag }}<br>
+                        {{ myFilter.form.session }}
+                        </div>
+                        <div class="form-group col-md-2">
+                        {{ myFilter.form.CGPA_gt.label_tag }}<br>
+                        {{ myFilter.form.CGPA_gt }}
+                        </div>
+                        <div class="form-group col-md-2 d-flex align-items-center" style="padding-top:20px;">
+                          <button type="submit" class="btn btn-primary">Search</button>
+                        </div>
+                    </div>
+                    
+                </form>
+
+
+
+              <div class =" btn-primary btn-sm btn-block"><h2>Department Students</h2></div>
+              <table class="table table-sm">
+                  <tr>
+                       <th>Std ID</th>
+                       <th>Name</th>
+                       <th>Department</th>
+                       <th>Roll</th>
+                       <th>Email</th>
+                       <th>Session</th>
+                       <th>Details</th>
+                       
+                  </tr>
+                  {%for student in students%}
+                        <tr>
+                           <td>{{student.id}}</td>
+                           <td>{{student.name}}</td>
+                           <td>{{student.dept}}</td>
+                           <td>{{student.roll}}</td>
+                           <td>{{student.email}}</td>
+                           <td>{{student.session}}</td>
+                           <td><a class="btn btn-primary btn-sm" href="{% url 'dept_std_info' student.id %}">View</a></td>
+                           
+                        </tr>     
+                  {%endfor%}
+
+                  
+
+
+                </table>
+          </div>
+
+</div>
+
+
+
+{%endblock%}
